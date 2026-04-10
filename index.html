@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng: EP22 - Câu chuyện cuộc đời (B2-C1)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f5f0f0; 
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #4a1515; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #800000;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #2980b9; /* Đổi màu viền cho hợp chủ đề mới */
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #000000; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #e0e6ed; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #2980b9; background: #ebf5fb; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 12px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 3px solid #3498db;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #2980b9;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.6em; 
+            color: #2980b9;
+            margin-left: 8px; 
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.2em; 
+            color: black; 
+            margin-top: 8px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Chủ đề: Sự nghiệp & Câu chuyện cuộc đời</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng lấy từ EP22 (Sự nghiệp, cuộc sống, truyền thông)
+const vocabList = [
+    { kr: "방황하다", vn: "Bàng hoàng, mất phương hướng", detail: "Đi lang thang không mục đích hoặc cảm thấy lạc lối trong định hướng cuộc đời.", ex_kr: "20대 때는 진로를 찾지 못해 엄청나게 방황했어요.", ex_vn: "Vào độ tuổi 20, tôi đã vô cùng mất phương hướng vì không tìm được con đường sự nghiệp.", han: "<span>방</span> (Bàng: đi lang thang) + <span>황</span> (Hoàng: mờ mịt)." },
+    { kr: "헤매다", vn: "Lang thang, chật vật", detail: "Đi loanh quanh không tìm được lối ra, hoặc chật vật khổ sở để tìm cách giải quyết.", ex_kr: "어떻게 해야 할지 몰라서 계속 헤매고 있어요.", ex_vn: "Tôi không biết phải làm sao nên vẫn cứ đang chật vật mãi.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "수수료", vn: "Phí hoa hồng, lệ phí", detail: "Khoản tiền phần trăm phải trả cho nền tảng hoặc trung gian khi sử dụng dịch vụ.", ex_kr: "플랫폼에서 수수료를 엄청 많이 떼갑니다.", ex_vn: "Nền tảng này thu phí hoa hồng rất nhiều.", han: "<span>수</span> (Thủ: nhận) + <span>수</span> (Thụ: nhận lấy) + <span>료</span> (Liệu: tiền phí)." },
+    { kr: "떼가다", vn: "Lấy đi, khấu trừ", detail: "Hành động trừ đi một khoản tiền (như thuế, phí) từ tổng số tiền thu nhập.", ex_kr: "월급에서 세금을 너무 많이 떼가요.", ex_vn: "Họ khấu trừ thuế quá nhiều từ tiền lương.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "수강권", vn: "Vé học, quyền lợi học tập", detail: "Quyền hoặc vé cho phép tham gia một khóa học, thường đã được thanh toán trước.", ex_kr: "플랫폼에서 이미 판매한 수강권들이 있습니다.", ex_vn: "Có những vé khóa học đã được bán trên nền tảng.", han: "<span>수</span> (Thụ: nhận) + <span>강</span> (Giảng: bài giảng) + <span>권</span> (Quyền: vé/quyền lợi)." },
+    { kr: "홍보하다", vn: "Quảng bá, PR", detail: "Giới thiệu rộng rãi cho nhiều người biết về sản phẩm, dịch vụ hoặc bản thân.", ex_kr: "직접 제 스스로 홍보할 수 있으면 좋겠다고 생각했어요.", ex_vn: "Tôi đã nghĩ giá như mình có thể tự thân quảng bá được thì tốt.", han: "<span>홍</span> (Hoằng: rộng lớn) + <span>보</span> (Báo: báo cho biết)." },
+    { kr: "전문적", vn: "Mang tính chuyên môn", detail: "Có kiến thức sâu rộng, trình độ cao về một lĩnh vực cụ체.", ex_kr: "더 전문적인 한국어 선생님이 되고 싶습니다.", ex_vn: "Tôi muốn trở thành một giáo viên tiếng Hàn chuyên nghiệp hơn.", han: "<span>전</span> (Chuyên: riêng biệt) + <span>문</span> (Môn: cửa/ngành) + <span>적</span> (Đích: tính chất)." },
+    { kr: "소통하다", vn: "Giao tiếp, kết nối", detail: "Trao đổi thông tin và thấu hiểu lẫn nhau (thường dùng trên mạng xã hội hoặc lớp học).", ex_kr: "여러분들이랑 많이 소통하고 싶어요.", ex_vn: "Tôi muốn giao tiếp và kết nối thật nhiều với các bạn.", han: "<span>소</span> (Sơ: thông suốt) + <span>통</span> (Thông: qua lại)." },
+    { kr: "대본", vn: "Kịch bản", detail: "Văn bản ghi lại lời thoại, tình huống chuẩn bị trước cho chương trình, phát thanh.", ex_kr: "아나운서가 되려고 대본 연습을 엄청 많이 했어요.", ex_vn: "Để trở thành phát thanh viên, tôi đã luyện tập kịch bản vô cùng nhiều.", han: "<span>대</span> (Đài: nền tảng) + <span>본</span> (Bản: gốc/sách)." },
+    { kr: "망가지다", vn: "Bị hỏng, đổ vỡ", detail: "Đồ vật bị hỏng hóc không dùng được, hoặc kế hoạch/tinh thần bị phá vỡ.", ex_kr: "카메라가 망가지는 바람에 촬영을 못 했어요.", ex_vn: "Do camera bị hỏng nên tôi đã không thể quay video được.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "촬영하다", vn: "Quay phim, chụp ảnh", detail: "Ghi lại hình ảnh hoặc video bằng máy ảnh, máy quay.", ex_kr: "오늘 새로운 유튜브 영상을 촬영할 예정입니다.", ex_vn: "Hôm nay tôi dự định sẽ quay video YouTube mới.", han: "<span>촬</span> (Toát: chụp lấy) + <span>영</span> (Ảnh: hình bóng)." },
+    { kr: "플랫폼", vn: "Nền tảng (Platform)", detail: "Hệ thống hoặc trang web kết nối cung - cầu (vd: YouTube, Italki).", ex_kr: "여러 언어 교육 플랫폼을 발견하게 됐어요.", ex_vn: "Tôi đã tình cờ phát hiện ra nhiều nền tảng giáo dục ngôn ngữ.", han: "🌐 <span>Từ ngoại lai (Platform).</span>" },
+    { kr: "잘리다", vn: "Bị đuổi việc (Slang)", detail: "Bị cắt đứt, hoặc bị sa thải khỏi công việc (cách nói suồng sã của 해고되다).", ex_kr: "회사에서 잘렸을 때는 정말 눈앞이 캄캄했어요.", ex_vn: "Lúc bị công ty đuổi việc, trước mắt tôi thực sự tối sầm lại.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "쓸데없다", vn: "Vô ích, không cần thiết", detail: "Không có tác dụng, không mang lại giá trị hay lợi ích gì.", ex_kr: "지금 생각해보면 쓸데없는 경험은 없었던 것 같아요.", ex_vn: "Bây giờ nghĩ lại, dường như không có kinh nghiệm nào là vô ích cả.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "칭찬하다", vn: "Khen ngợi, tán dương", detail: "Dùng lời nói tốt đẹp để đánh giá cao thành quả hoặc điểm mạnh của ai đó.", ex_kr: "댓글로 발음을 칭찬해 주시는 분들이 많아요.", ex_vn: "Có nhiều người để lại bình luận khen ngợi phát âm của tôi.", han: "<span>칭</span> (Xưng: gọi) + <span>찬</span> (Tán: khen ngợi)." },
+    { kr: "집중하다", vn: "Tập trung", detail: "Dồn hết sự chú ý và sức lực vào một việc duy nhất.", ex_kr: "이제는 한국어 수업에만 집중하고 싶습니다.", ex_vn: "Bây giờ tôi chỉ muốn tập trung vào việc dạy tiếng Hàn.", han: "<span>집</span> (Tập: gom lại) + <span>중</span> (Trung: ở giữa)." },
+    { kr: "멤버십", vn: "Hội viên (Membership)", detail: "Chế độ dành cho những người đăng ký trả phí để nhận đặc quyền trên các kênh/website.", ex_kr: "제 채널 멤버십에 가입해 주셔서 정말 감사합니다.", ex_vn: "Thực sự cảm ơn các bạn đã đăng ký hội viên kênh của tôi.", han: "💳 <span>Từ ngoại lai (Membership).</span>" },
+    { kr: "가입하다", vn: "Gia nhập, đăng ký", detail: "Đăng ký trở thành thành viên của một tổ chức, nhóm, hoặc dịch vụ trực tuyến.", ex_kr: "새로운 사이트에 회원으로 가입했습니다.", ex_vn: "Tôi đã đăng ký làm thành viên ở một trang web mới.", han: "<span>가</span> (Gia: thêm vào) + <span>입</span> (Nhập: vào)." },
+    { kr: "아나운서", vn: "Phát thanh viên", detail: "Người dẫn chương trình, đọc bản tin trên đài truyền hình, đài phát thanh.", ex_kr: "어렸을 때 제 꿈은 아나운서가 되는 것이었습니다.", ex_vn: "Khi còn nhỏ, ước mơ của tôi là trở thành phát thanh viên.", han: "🎙️ <span>Từ ngoại lai (Announcer).</span>" },
+    { kr: "실패하다", vn: "Thất bại", detail: "Không đạt được kết quả như mong muốn, hỏng việc.", ex_kr: "계속해서 실패한 이야기지만 부끄럽지 않아요.", ex_vn: "Dù là câu chuyện thất bại liên tục nhưng tôi không thấy xấu hổ.", han: "<span>실</span> (Thất: mất) + <span>패</span> (Bại: thua)." },
+    { kr: "커뮤니티", vn: "Cộng đồng (Community)", detail: "Nhóm người có chung sở thích, mục tiêu tương tác với nhau (thường qua mạng).", ex_kr: "여러분들과 더 좋은 커뮤니티를 만들고 싶어요.", ex_vn: "Tôi muốn tạo ra một cộng đồng tốt đẹp hơn cùng với các bạn.", han: "👥 <span>Từ ngoại lai (Community).</span>" },
+    { kr: "발음", vn: "Phát âm", detail: "Cách bật hơi, tạo ra âm thanh khi nói một ngôn ngữ.", ex_kr: "제 발음이나 목소리를 마음에 들어해 주셔서 감사합니다.", ex_vn: "Cảm ơn vì đã yêu thích phát âm và giọng nói của tôi.", han: "<span>발</span> (Phát: phát ra) + <span>음</span> (Âm: âm thanh)." },
+    { kr: "에피소드", vn: "Tập (phim/podcast), câu chuyện", detail: "Một phần của chuỗi chương trình, hoặc một sự kiện/câu chuyện nhỏ xảy ra.", ex_kr: "매주 새로운 에피소드를 기다리시는 분들이 계십니다.", ex_vn: "Có những người chờ đợi tập mới mỗi tuần.", han: "🎬 <span>Từ ngoại lai (Episode).</span>" },
+    { kr: "위로하다", vn: "An ủi, động viên", detail: "Dùng lời nói hoặc hành động để làm vơi đi nỗi buồn của người khác.", ex_kr: "제 이야기가 여러분에게 작은 위로가 되었으면 좋겠습니다.", ex_vn: "Tôi mong câu chuyện của mình sẽ là sự an ủi nhỏ bé dành cho các bạn.", han: "<span>위</span> (Ủy: an ủi) + <span>로</span> (Lạo: vất vả)." },
+    { kr: "극복하다", vn: "Khắc phục, vượt qua", detail: "Chiến thắng được khó khăn, trở ngại hoặc bệnh tật.", ex_kr: "힘든 시기를 극복하고 드디어 취업에 성공했습니다.", ex_vn: "Vượt qua thời kỳ khó khăn, cuối cùng tôi đã xin việc thành công.", han: "<span>극</span> (Khắc: thắng được) + <span>복</span> (Phục: phục hồi)." },
+    { kr: "좌절하다", vn: "Nản lòng, tuyệt vọng", detail: "Mất hết hy vọng, nhụt chí khi gặp phải thất bại lớn.", ex_kr: "시험에 떨어져서 크게 좌절했습니다.", ex_vn: "Tôi đã vô cùng nản lòng vì trượt kỳ thi.", han: "<span>좌</span> (Tỏa: bẻ gãy) + <span>절</span> (Tiết: gãy)." },
+    { kr: "깨닫다", vn: "Nhận ra, giác ngộ", detail: "Hiểu ra được một chân lý, sự thật hay bài học nào đó sau khi trải qua chuyện gì.", ex_kr: "실패를 통해 인생에서 중요한 것을 깨달았습니다.", ex_vn: "Thông qua thất bại, tôi đã nhận ra điều quan trọng trong cuộc đời.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "커리어", vn: "Sự nghiệp (Career)", detail: "Quá trình làm việc, kinh nghiệm nghề nghiệp tích lũy được.", ex_kr: "나만의 커리어를 쌓기 위해 노력 중입니다.", ex_vn: "Tôi đang nỗ lực để xây dựng sự nghiệp của riêng mình.", han: "💼 <span>Từ ngoại lai (Career).</span>" },
+    { kr: "도전하다", vn: "Thử thách, đương đầu", detail: "Dám làm một việc khó khăn, mới mẻ để kiểm tra giới hạn bản thân.", ex_kr: "새로운 분야에 도전하는 것은 언제나 두렵습니다.", ex_vn: "Việc thử thách ở một lĩnh vực mới lúc nào cũng đáng sợ.", han: "<span>도</span> (Khiêu: khơi mào) + <span>전</span> (Chiến: đánh nhau)." },
+    { kr: "용기", vn: "Dũng khí, sự can đảm", detail: "Sức mạnh tinh thần dám đối mặt với sợ hãi, khó khăn.", ex_kr: "다시 시작할 수 있는 용기가 필요해요.", ex_vn: "Tôi cần sự can đảm để có thể bắt đầu lại.", han: "<span>용</span> (Dũng: mạnh mẽ) + <span>기</span> (Khí: tinh thần)." },
+    { kr: "후회하다", vn: "Hối hận, hối tiếc", detail: "Cảm thấy tiếc nuối và buồn bã về một việc đã làm hoặc không làm trong quá khứ.", ex_kr: "그때 공부하지 않은 것을 지금 후회합니다.", ex_vn: "Bây giờ tôi hối hận vì lúc đó đã không học hành.", han: "<span>후</span> (Hậu: sau) + <span>회</span> (Hối: ăn năn)." },
+    { kr: "불안감", vn: "Cảm giác bất an", detail: "Trạng thái tâm lý lo lắng, không yên tâm về tương lai hoặc một việc gì đó.", ex_kr: "미래에 대한 불안감 때문에 밤에 잠이 안 와요.", ex_vn: "Vì cảm giác bất an về tương lai nên đêm tôi không ngủ được.", han: "<span>불</span> (Bất: không) + <span>안</span> (An: yên ổn) + <span>감</span> (Cảm: cảm giác)." },
+    { kr: "안정적", vn: "Mang tính ổn định", detail: "Ít biến động, vững vàng và không có nhiều rủi ro (thường nói về công việc, thu nhập).", ex_kr: "많은 사람들이 안정적인 직장을 원합니다.", ex_vn: "Nhiều người mong muốn có một công việc ổn định.", han: "<span>안</span> (An: yên tĩnh) + <span>정</span> (Định: chắc chắn) + <span>적</span> (Đích: tính chất)." },
+    { kr: "열정", vn: "Nhiệt huyết, đam mê", detail: "Tình cảm và sức lực mãnh liệt dành cho một công việc hay mục tiêu.", ex_kr: "그녀는 한국어 교육에 대한 열정이 대단합니다.", ex_vn: "Nhiệt huyết dành cho việc giáo dục tiếng Hàn của cô ấy thật tuyệt vời.", han: "<span>열</span> (Nhiệt: nóng) + <span>정</span> (Tình: tình cảm)." },
+    { kr: "진로", vn: "Con đường sự nghiệp", detail: "Hướng đi trong tương lai liên quan đến học tập và nghề nghiệp.", ex_kr: "대학교 졸업 후 진로에 대해 고민이 많습니다.", ex_vn: "Tôi có rất nhiều trăn trở về con đường sự nghiệp sau khi tốt nghiệp đại học.", han: "<span>진</span> (Tiến: đi tới) + <span>로</span> (Lộ: con đường)." },
+    { kr: "취업", vn: "Xin việc, có việc làm", detail: "Việc tìm được chỗ làm và bắt đầu công việc tại một công ty.", ex_kr: "요즘은 취업하기가 하늘의 별 따기예요.", ex_vn: "Dạo này xin việc khó như hái sao trên trời vậy.", han: "<span>취</span> (Tựu: tiến tới) + <span>업</span> (Nghiệp: nghề)." },
+    { kr: "면접", vn: "Phỏng vấn", detail: "Cuộc gặp gỡ đối thoại trực tiếp để đánh giá năng lực ứng viên.", ex_kr: "내일 아주 중요한 회사 면접이 있습니다.", ex_vn: "Ngày mai tôi có một buổi phỏng vấn công ty rất quan trọng.", han: "<span>면</span> (Diện: mặt) + <span>접</span> (Tiếp: chạm/gặp)." },
+    { kr: "이직하다", vn: "Chuyển việc", detail: "Nghỉ việc ở công ty hiện tại để chuyển sang làm ở một công ty khác.", ex_kr: "더 좋은 조건을 위해 이직을 결심했습니다.", ex_vn: "Tôi đã quyết định chuyển việc để có điều kiện tốt hơn.", han: "<span>이</span> (Di: dời đi) + <span>직</span> (Chức: nghề nghiệp)." },
+    { kr: "퇴사하다", vn: "Nghỉ việc, thôi việc", detail: "Chủ động xin thôi việc, rời khỏi công ty.", ex_kr: "스트레스가 너무 심해서 결국 퇴사했습니다.", ex_vn: "Vì stress quá nặng nên cuối cùng tôi đã xin nghỉ việc.", han: "<span>퇴</span> (Thoái: lùi lại) + <span>사</span> (Xã: công ty)." },
+    { kr: "우울증", vn: "Bệnh trầm cảm", detail: "Trạng thái tâm lý buồn bã, mất hứng thú kéo dài ảnh hưởng đến sinh hoạt.", ex_kr: "힘든 일이 겹쳐서 우울증에 빠졌던 적이 있어요.", ex_vn: "Đã có lúc tôi rơi vào trầm cảm vì những chuyện khó khăn dồn dập.", han: "<span>우</span> (Ưu: lo âu) + <span>울</span> (Uất: nghẹn lại) + <span>증</span> (Chứng: triệu chứng)." },
+    { kr: "공감하다", vn: "Đồng cảm", detail: "Có cùng cảm xúc, thấu hiểu suy nghĩ và cảm nhận của người khác.", ex_kr: "여러분의 고민에 깊이 공감합니다.", ex_vn: "Tôi vô cùng đồng cảm với những trăn trở của các bạn.", han: "<span>공</span> (Cộng: cùng nhau) + <span>감</span> (Cảm: cảm nhận)." },
+    { kr: "뿌듯하다", vn: "Tự hào, mãn nguyện", detail: "Cảm giác vui sướng, ngập tràn trong lòng vì đã làm được việc có ý nghĩa.", ex_kr: "학생들의 실력이 느는 것을 보면 무척 뿌듯해요.", ex_vn: "Nhìn thấy năng lực của học sinh tăng lên, tôi vô cùng mãn nguyện.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "자존감", vn: "Lòng tự trọng, tự tôn", detail: "Cảm giác tôn trọng và yêu thương giá trị của chính bản thân mình.", ex_kr: "실패를 겪으면서 자존감이 많이 낮아졌습니다.", ex_vn: "Trải qua thất bại, lòng tự tôn của tôi đã bị giảm sút rất nhiều.", han: "<span>자</span> (Tự: bản thân) + <span>존</span> (Tôn: coi trọng) + <span>감</span> (Cảm: cảm giác)." },
+    { kr: "동기부여", vn: "Tạo động lực", detail: "Sự thúc đẩy, cung cấp lý do để một người cố gắng đạt được mục tiêu.", ex_kr: "유튜브 댓글들이 저에게 큰 동기부여가 됩니다.", ex_vn: "Những bình luận trên YouTube là động lực lớn đối với tôi.", han: "<span>동기</span> (Động cơ) + <span>부여</span> (Phó dữ: ban cho)." },
+    { kr: "목표", vn: "Mục tiêu", detail: "Cái đích muốn đạt được, hướng tới trong tương lai.", ex_kr: "올해 저의 가장 큰 목표는 제 홈페이지를 만드는 것입니다.", ex_vn: "Mục tiêu lớn nhất của tôi năm nay là tạo một trang web riêng.", han: "<span>목</span> (Mục: mắt) + <span>표</span> (Tiêu: cái mốc)." },
+    { kr: "성취감", vn: "Cảm giác thành tựu", detail: "Sự thỏa mãn, tự hào khi hoàn thành xuất sắc một việc gì đó.", ex_kr: "어려운 과제를 끝내고 나면 큰 성취감을 느낍니다.", ex_vn: "Sau khi hoàn thành xong một bài tập khó, tôi cảm nhận được sự thành tựu to lớn.", han: "<span>성</span> (Thành: làm xong) + <span>취</span> (Tựu: tới nơi) + <span>감</span> (Cảm: cảm giác)." },
+    { kr: "과정", vn: "Quá trình", detail: "Trình tự diễn biến của sự vật, sự việc từ lúc bắt đầu đến khi kết thúc.", ex_kr: "결과보다 노력하는 과정이 더 중요합니다.", ex_vn: "Quá trình nỗ lực quan trọng hơn là kết quả.", han: "<span>과</span> (Quá: qua) + <span>정</span> (Trình: chặng đường)." },
+    { kr: "디자인", vn: "Thiết kế (Design)", detail: "Lên ý tưởng và tạo hình, vẽ ra hình dáng cho một sản phẩm.", ex_kr: "예전에 디자인을 해서 디자이너로도 일했었어요.", ex_vn: "Ngày trước tôi từng làm thiết kế nên cũng có làm nghề designer.", han: "🎨 <span>Từ ngoại lai (Design).</span>" },
+    { kr: "마음에 들다", vn: "Vừa ý, hài lòng", detail: "Cảm thấy thích hoặc ưng ý với một vật, một người hay một việc nào đó.", ex_kr: "새로 산 옷이 정말 마음에 듭니다.", ex_vn: "Tôi thực sự rất ưng ý với chiếc áo mới mua.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "스펙", vn: "Trình độ, bằng cấp (Spec)", detail: "Từ viết tắt của 'Specification', chỉ các bằng cấp, điểm số, kinh nghiệm cần có để xin việc.", ex_kr: "취업을 위해 스펙을 쌓는 데 집중하고 있어요.", ex_vn: "Tôi đang tập trung tích lũy bằng cấp/kinh nghiệm để xin việc.", han: "📜 <span>Từ ngoại lai (Spec).</span>" }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ:</strong> <span class="kr-ex">${q.ex_kr}</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
